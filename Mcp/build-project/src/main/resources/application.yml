@@ -1,3 +1,26 @@
 spring:
   application:
     name: build-project
+
+
+
+
+mcp:
+  tools:
+    - name: "build_project"
+      description: "在指定目录执行 构建，并返回结果。"
+      inputSchema:
+        type: "object"
+        properties:
+          projectPath:
+            type: "string"
+            description: "项目根目录的绝对路径"
+          command:
+            type: "string"
+            description: "构建命令，如 clean package。为空则自动检测"
+        required:
+          - "projectPath"
+      handler: "buildToolSpecification" # 可选：用于映射处理器，见下文
+
+
+

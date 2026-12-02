@@ -2,6 +2,7 @@ package org.tools.mcp.build.config;
 
 
 import io.modelcontextprotocol.server.McpServer;
+import io.modelcontextprotocol.server.McpServerFeatures;
 import io.modelcontextprotocol.server.McpSyncServer;
 import io.modelcontextprotocol.server.transport.HttpServletStreamableServerTransportProvider;
 import io.modelcontextprotocol.spec.McpSchema;
@@ -9,7 +10,7 @@ import jakarta.servlet.Servlet;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.tools.mcp.build.tool.BuildTool;
+import org.tools.mcp.build.tool.ToolsSpecificationFactory;
 
 import java.util.List;
 
@@ -40,14 +41,20 @@ public class McpServerConfig {
      *
      */
     @Bean
-    public McpSyncServer mcpSyncServer(HttpServletStreamableServerTransportProvider transport) {
-        return McpServer.sync(transport)
+    public McpSyncServer mcpSyncServer(HttpServletStreamableServerTransportProvider transport, ToolsSpecificationFactory factory) {
+
+        List<McpServerFeatures.SyncToolSpecification> list = factory.toolSpecificationList();
+        McpSyncServer server = McpServer.sync(transport)
                 .serverInfo("build-mcp-server", "1.0.0")
                 .capabilities(McpSchema.ServerCapabilities.builder()
                         .tools(true) // 显式声明支持工具能力
-                        .build())
-                .tools(List.of(BuildTool.buildProjectTool())) // 注册你的构建工具
+                        .build()
+                )
+                .tools(list) // 注册你的构建工具
                 .build();
+
+
+        return server;
     }
 
 

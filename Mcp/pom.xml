@@ -12,6 +12,7 @@
     <name>Mcp</name>
     <modules>
         <module>file-system</module>
+        <module>build-project</module>
     </modules>
 
     <properties>

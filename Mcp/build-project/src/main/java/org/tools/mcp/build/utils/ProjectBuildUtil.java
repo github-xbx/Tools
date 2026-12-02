@@ -54,8 +54,8 @@ public class ProjectBuildUtil {
 
 
 
-    public String buildJava(File dir, String command) throws Exception {
-        log.info("开始构建 Java 项目: {}, 构建命令: {}", dir, command);
+    public String build(File dir, String command) throws Exception {
+        log.info("开始构建 项目: {}, 构建命令: {}", dir, command);
 
         CommandRunner.Result run = CommandRunner.run(dir, command, 30);
 

@@ -66,7 +66,7 @@ public class BuildTool {
 
     private static String executeBuild(String projectPath, String command) throws Exception {
         ProjectBuildUtil buildUtil = new ProjectBuildUtil();
-        return buildUtil.buildJava(new File(projectPath), command);
+        return buildUtil.build(new File(projectPath), command);
     }
 
 

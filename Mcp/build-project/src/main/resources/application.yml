@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: build-project
+
+# 默认模式：HTTP (Streamable HTTP)，启动 Web 服务器
+mcp:
+  # 是否启用 HTTP (Streamable HTTP) 传输
+  http:
+    enabled: true
+  # 是否启用 stdio 传输
+  stdio:
+    enabled: false
+  tools:
+    - name: "build_project"
+      description: "在指定目录执行 构建，并返回结果。"
+      inputSchema:
+        type: "object"
+        properties:
+          projectPath:
+            type: "string"
+            description: "项目根目录的绝对路径"
+          command:
+            type: "string"
+            description: "构建命令，如 clean package。为空则自动检测"
+        required:
+          - "projectPath"
+      handler: "buildToolSpecification" # 可选：用于映射处理器，见下文
+
+##
+## ---，这是 YAML 的多文档分隔符，它把一个文件切成「多段独立配置」，每段可以有自己的 profile 开关：
+##
+---
+# stdio 模式：不启动 Web 服务器，只通过标准输入输出提供 MCP 服务
+spring:
+  config:
+    activate:
+      on-profile: stdio    # on-profile: stdio — 一个「开关条件」，意思是「下面这些配置，只在以 stdio 模式启动时才会加载」
+  main:
+    web-application-type: none
+
+mcp:
+  http:
+    enabled: false
+  stdio:
+    enabled: true
+  tools:
+    - name: "build_project"
+      description: "在指定目录执行 构建，并返回结果。"
+      inputSchema:
+        type: "object"
+        properties:
+          projectPath:
+            type: "string"
+            description: "项目根目录的绝对路径"
+          command:
+            type: "string"
+            description: "构建命令，如 clean package。为空则自动检测"
+        required:
+          - "projectPath"
+      handler: "buildToolSpecification"

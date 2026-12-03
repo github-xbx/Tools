@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "build-project": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "./target/build-project-1.0.0.jar",
+        "--spring.profiles.active=stdio"
+      ]
+    }
+  }
+}

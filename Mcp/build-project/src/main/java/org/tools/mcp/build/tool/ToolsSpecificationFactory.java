@@ -49,8 +49,6 @@ public class ToolsSpecificationFactory {
             McpSchema.Tool tool1 = McpSchema.Tool.builder("build_project", inputSchema)
                     .description("在指定目录执行 构建命令，并返回结果")
                     .build();
-            System.out.println(tool1);
-            System.out.println(tool);
             //3. 包装执行逻辑： 这个就是ai调用时真正执行的代码
             ToolSpecification toolSpecification = map.get(toolConfig.handler());
             if (toolSpecification != null){

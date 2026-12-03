@@ -12,6 +12,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * mcp tool 功能实现
+ */
 @Service
 public class BuildToolSpecification extends AbstractToolSpecification {
 

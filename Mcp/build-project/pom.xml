@@ -57,6 +57,8 @@
     </dependencies>
 
     <build>
+        <!-- 覆盖父 pom 的 finalName，打出 build-project-1.0.0.jar -->
+        <finalName>${project.artifactId}-${project.version}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -71,6 +73,9 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>org.tools.mcp.build.BuildProjectApplication</mainClass>
+                </configuration>
             </plugin>
         </plugins>
     </build>

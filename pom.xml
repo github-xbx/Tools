@@ -12,6 +12,8 @@
     <description>java 工具项目 maven</description>
     <modules>
         <module>Mcp</module>
+        <module>Decode</module>
+        <module>Decode/music</module>
     </modules>
 
     <properties>
